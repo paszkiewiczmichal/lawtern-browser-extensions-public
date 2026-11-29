@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!-- avoid-ai-design-ignore: K7 (:focus-visible jest w shared/lawtern.css) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrukcja - El Wieczystador</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="shared/lawtern.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="lw-page lw-doc">
+  <header class="lw-head">
+    <img class="lw-head__mascot" src="icons/mascot-128.png" alt="">
+    <div class="lw-head__text">
+      <h1>Instrukcja</h1>
+      <p class="lw-head__sub">El Wieczystador</p>
+    </div>
+  </header>
+
+  <section class="lw-card">
+    <h2>Pobranie księgi</h2>
+    <ol>
+      <li>Kliknij ikonę El Wieczystadora na pasku przeglądarki. Jeśli jej nie widać, kliknij ikonę puzzla i przypnij wtyczkę.</li>
+      <li>Wpisz numer księgi, np. <code>GD1M/00012345/6</code> albo <code>GD1M 12345</code>, i naciśnij Enter.</li>
+      <li>Pliki trafią do Pobranych, a pod formularzem pojawi się podgląd treści.</li>
+    </ol>
+    <p>Kilka ksiąg naraz: wpisz każdy numer w osobnym wierszu (Shift+Enter) albo wklej listę. Wtyczka pobiera je po kolei, z kilkusekundową przerwą między księgami.</p>
+    <p>Numer zaznaczony na dowolnej stronie pobierzesz z menu pod prawym przyciskiem myszy: <b>Pobierz księgę w El Wieczystador</b>.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Formaty plików</h2>
+    <ul>
+      <li><b>PDF</b> do czytania i wydruku. Pola bez wpisu są pominięte, wpisy wykreślone przekreślone.</li>
+      <li><b>XLSX</b> z arkuszem <b>Wpisy</b> (dział, rubryka, pozycja, pole, wartość, wykreślenie), do filtrowania i porównywania w Excelu.</li>
+      <li><b>Markdown</b> do notatek i do wklejenia w rozmowę z AI. Ten sam tekst kopiuje przycisk <b>Kopiuj jako Markdown</b>.</li>
+      <li><b>JSON</b> do dalszego przetwarzania w programach.</li>
+    </ul>
+    <p>Nazwa pliku zawiera datę stanu księgi i numer, np. <code>26.11.24-KW_GD1M_00012345_6.pdf</code>. Wybór formatów się zapamiętuje.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Zmiany i wzmianki</h2>
+    <p>Przy kolejnym pobraniu tej samej księgi wtyczka porównuje ją z poprzednią wersją i wypisuje nowe wpisy oraz wpisy wykreślone od tamtej pory. Poprzednie wersje są zapisane tylko w tej przeglądarce, dla 40 ostatnio pobranych ksiąg.</p>
+    <p>Jeśli w księdze są wzmianki o wnioskach, wtyczka pokazuje je nad listą zmian.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Prywatność</h2>
+    <p>Wtyczka łączy się z Przeglądarką Ksiąg Wieczystych tak jak Ty: otwiera w tle kartę EKW, wpisuje numer, przechodzi przez działy i zamyka kartę. Pliki zapisuje na Twoim dysku. Niczego nie wysyła autorowi ani nikomu innemu.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Gdy coś nie działa</h2>
+    <ul>
+      <li><b>EKW nie odpowiada</b>: wtyczka pokaże kartę EKW. Jeśli strona prosi o weryfikację, przejdź ją i kliknij <b>Pobierz</b> jeszcze raz.</li>
+      <li><b>Przeglądarka pyta o miejsce zapisu każdego pliku</b>: wyłącz to w ustawieniach pobierania albo zatwierdzaj okna zapisu.</li>
+      <li><b>Cyfra kontrolna się nie zgadza</b>: sprawdź numer albo pomiń cyfrę kontrolną, wtyczka ją policzy.</li>
+    </ul>
+    <p>Błędy i propozycje: <a href="mailto:support@lawtern.com?subject=El%20Wieczystador">support@lawtern.com</a>.</p>
+  </section>
+
+  <footer class="lw-foot">
+    <div class="lw-foot__brand">
+      <img src="shared/brand/lawtern-mark-32.png" alt="">
+      <span><a href="https://lawtern.com" target="_blank" rel="noopener">Lawtern</a> · Kancelaria Radcy Prawnego Michał Paszkiewicz</span>
+    </div>
+    <div class="lw-foot__links"><a href="mailto:support@lawtern.com?subject=El%20Wieczystador">support@lawtern.com</a></div>
+  </footer>
+</main>
+</body>
+</html>

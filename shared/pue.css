@@ -1,0 +1,45 @@
+/* Tryb PUE ZUS: easter egg. Kolorystyka i układ okien w duchu panelu płatnika z lat 2010:
+   Tahoma 11 px, zielone gradientowe belki, wypukłe przyciski, "Pokaż »" przy belkach.
+   Zmienia tylko wygląd. Nie udaje funkcji ZUS: bez logowania, bez linków do COT. */
+
+body.pue { background: #e9ecef; color: #222; font: 11px/1.45 Tahoma, Verdana, Arial, sans-serif;
+  --text-strong: #000; --text-body: #222; --text-muted: #555; --text-faint: #777; --text-link: #3b6e22;
+  --navy-300: #9ab48a; --navy-800: #4f8424; --navy-100: #e3eed8; --surface-sunken: #f5f8f0;
+  --line-hairline: #d5ddcc; --line-strong: #7f9db9; --signal-live: #5f9a2c;
+  --focus-ring: 0 0 0 1px #000; }
+body.pue input[type=checkbox], body.pue input[type=radio] { accent-color: auto; width: 13px; height: 13px; }
+body.pue a { text-decoration-color: currentColor; }
+body.pue, body.pue * { font-family: Tahoma, Verdana, Arial, sans-serif !important; }
+body.pue code { background: #fffbe6; border: 1px solid #d8d2a8; border-radius: 0; padding: 0 3px; font-size: 11px; }
+
+body.pue .pue-topbar { display: flex; gap: 10px; align-items: center; background: linear-gradient(#fdfdfd, #e3e6e8);
+  border-bottom: 1px solid #b5bcc2; padding: 4px 12px; font-size: 11px; }
+body.pue .pue-topbar__btn { border: 1px solid #9aa3a9; background: linear-gradient(#fff, #d9dde0); padding: 0 8px; border-radius: 3px; }
+body.pue .pue-topbar__right { margin-left: auto; }
+body.pue .pue-topbar a { color: #3b6e22; text-decoration: none; }
+body.pue .pue-topbar a:hover { text-decoration: underline; }
+
+body.pue .lw-page { max-width: 980px; padding: 8px 10px 12px; }
+body.pue .lw-head { gap: 8px; margin-bottom: 8px; }
+body.pue .lw-head__mascot { width: 32px; height: 32px; border-radius: 0; }
+body.pue .lw-head h1 { font-size: 15px; font-weight: bold; color: #fff; background: linear-gradient(#94c35a, #5f9a2c);
+  border: 1px solid #4f8424; padding: 4px 8px; letter-spacing: 0; }
+body.pue .lw-head__sub { font-size: 11px; color: #555; margin-top: 2px; }
+body.pue .lw-head__aside a { color: #3b6e22; }
+
+body.pue .lw-card { background: #fff; border: 1px solid #b9c6ae; border-radius: 0; padding: 0 8px 8px; margin-bottom: 8px; }
+body.pue .lw-card__title { display: flex; gap: 4px; margin: 0 -8px 8px; padding: 3px 8px;
+  font-size: 11px; font-weight: bold; color: #2f5d12; background: linear-gradient(#f3f9ea, #d6eabf); border-bottom: 1px solid #b9c6ae; }
+body.pue .lw-card__title::after { content: "Pokaż »"; margin-left: auto; font-weight: normal; color: #3b6e22; text-decoration: underline; }
+
+body.pue .lw-btn { min-height: 0; padding: 2px 12px; font-size: 11px; font-weight: normal; color: #000;
+  background: linear-gradient(#ffffff, #dcdfe2); border: 1px solid #8a959e; border-radius: 3px; box-shadow: inset 0 1px 0 #fff; }
+body.pue .lw-btn:hover { background: linear-gradient(#fdfde8, #e6e2b5); }
+body.pue .lw-input { min-height: 0; padding: 2px 4px; font-size: 11px; border: 1px solid #7f9db9; border-radius: 0; background: #fffff0; letter-spacing: 0; }
+body.pue .lw-hint, body.pue .lw-field-name { font-size: 11px; }
+body.pue .lw-status--ok::before { background: #5f9a2c; border-radius: 0; }
+body.pue .lw-notice { border-radius: 0; font-size: 11px; }
+
+body.pue .lw-foot { margin-top: 12px; padding: 4px 8px; font-size: 11px; background: #dfe4e7; border-top: 1px solid #b5bcc2; }
+body.pue .lw-foot a { color: #3b6e22; }
+body.pue .lw-foot__mode { color: #2f5d12; font-weight: bold; }

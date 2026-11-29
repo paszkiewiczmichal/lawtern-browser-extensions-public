@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!-- avoid-ai-design-ignore: K7 (:focus-visible jest w shared/lawtern.css) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Wieczystador</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="shared/lawtern.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="shared/pue.css">
+<link rel="stylesheet" href="app-pue.css">
+</head>
+<body>
+<div class="pue-topbar" aria-hidden="true">
+  <span>Jesteś zalogowany jako: <b>Kancelaria</b></span>
+  <span class="pue-topbar__btn">Wyloguj</span>
+  <span class="pue-topbar__right"><a href="mailto:support@lawtern.com?subject=El%20Wieczystador%20-%20propozycja%20zmian">Zgłoś propozycję zmian</a></span>
+</div>
+<main class="lw-page">
+  <header class="lw-head">
+    <img class="lw-head__mascot" src="icons/mascot-128.png" alt="">
+    <div class="lw-head__text">
+      <h1>El Wieczystador</h1>
+      <p class="lw-head__sub">Księga wieczysta z Przeglądarki EKW do PDF, XLSX i Markdown</p>
+    </div>
+    <a class="lw-head__aside" href="instrukcja.html" target="_blank">Instrukcja</a>
+  </header>
+
+  <section class="lw-card">
+    <h2 class="lw-card__title">Pobierz księgę</h2>
+    <form id="formularz" autocomplete="off">
+      <label class="lw-field-name" for="numer">Numer księgi wieczystej</label>
+      <div class="wiersz">
+        <textarea id="numer" class="lw-input numer" rows="1" placeholder="GD1M/00012345/6" spellcheck="false" autofocus></textarea>
+        <button id="pobierz" class="lw-btn" type="submit">Pobierz</button>
+      </div>
+      <p class="lw-hint wskazowka">Cyfrę kontrolną i zera wiodące można pominąć, np. <code>GD1M 12345</code>. Kilka ksiąg: każda w osobnym wierszu.</p>
+      <div class="opcje">
+        <fieldset class="formaty">
+          <legend>Zapisz jako</legend>
+          <label><input type="checkbox" name="format" value="pdf" checked> PDF</label>
+          <label><input type="checkbox" name="format" value="xlsx"> XLSX</label>
+          <label><input type="checkbox" name="format" value="md"> Markdown</label>
+          <label><input type="checkbox" name="format" value="json"> JSON</label>
+        </fieldset>
+        <label class="opcja"><input id="wykreslone" type="checkbox" checked> Pokazuj wpisy wykreślone</label>
+      </div>
+    </form>
+    <p id="partia" class="partia" hidden></p>
+    <p id="komunikat" class="komunikat" hidden></p>
+    <ol id="kroki" class="kroki" hidden></ol>
+    <div id="gotowe" class="gotowe" hidden>
+      <span id="gotoweTekst"></span>
+      <ul id="zapisane" class="zapisane"></ul>
+      <div class="gotowe__akcje">
+        <button id="otworz" type="button" class="lw-btn lw-btn--secondary lw-btn--small">Otwórz PDF</button>
+        <button id="folder" type="button" class="lw-btn lw-btn--secondary lw-btn--small">Pokaż w folderze</button>
+        <button id="kopiujMd" type="button" class="lw-btn lw-btn--secondary lw-btn--small">Kopiuj jako Markdown</button>
+        <button id="ponownie" type="button" class="lw-btn lw-btn--secondary lw-btn--small">Zapisz jeszcze raz</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="lw-card" id="zmianyKarta" hidden>
+    <h2 class="lw-card__title">Zmiany od poprzedniego pobrania</h2>
+    <div id="zmiany" class="zmiany"></div>
+  </section>
+
+  <section class="lw-card" id="ostatnieKarta" hidden>
+    <h2 class="lw-card__title">Ostatnio pobrane</h2>
+    <ul id="ostatnie" class="ostatnie"></ul>
+  </section>
+
+  <section class="lw-card" id="podgladKarta" hidden>
+    <h2 class="lw-card__title">Podgląd treści</h2>
+    <div id="podglad" class="podglad"></div>
+  </section>
+
+  <footer class="lw-foot">
+    <div class="lw-foot__brand">
+      <img src="shared/brand/lawtern-mark-32.png" alt="">
+      <span><a href="https://lawtern.com" target="_blank" rel="noopener">Lawtern</a> · Kancelaria Radcy Prawnego Michał Paszkiewicz</span>
+    </div>
+    <div class="lw-foot__links">
+      <a href="mailto:support@lawtern.com?subject=El%20Wieczystador">support@lawtern.com</a>
+      <label class="lw-foot__mode"><input id="pueMode" type="checkbox"> Tryb PUE ZUS</label>
+    </div>
+  </footer>
+</main>
+<script src="lib/pdfmake.min.js"></script>
+<script src="shared/export.js"></script>
+<script src="ekw.js"></script>
+<script src="parser.js"></script>
+<script src="render.js"></script>
+<script src="tekst.js"></script>
+<script src="eksport.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

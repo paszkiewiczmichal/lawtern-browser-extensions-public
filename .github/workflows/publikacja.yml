@@ -1,0 +1,83 @@
+# Publikacja nowej wersji wtyczki w katalogach przeglądarek.
+# Start: tag <wtyczka>-v<X.Y.Z> (node scripts/wersja.mjs …) albo ręcznie z zakładki Actions.
+# Pierwsza publikacja w każdym katalogu jest ręczna (opis, zrzuty, prywatność); ten workflow wysyła aktualizacje.
+name: Publikacja
+
+on:
+  push:
+    tags: ['portalador-v*', 'wieczystador-v*']
+  workflow_dispatch:
+    inputs:
+      wtyczka:
+        description: Wtyczka
+        type: choice
+        options: [portalador, wieczystador]
+      katalogi:
+        description: Katalogi (chrome,edge,firefox)
+        default: chrome,edge,firefox
+
+permissions:
+  contents: write
+
+jobs:
+  publikacja:
+    runs-on: ubuntu-latest
+    environment: katalogi
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wtyczka i wersja
+        id: w
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            NAME="${GITHUB_REF_NAME%%-v*}"; TAGV="${GITHUB_REF_NAME##*-v}"
+            KAT="chrome,edge,firefox"
+          else
+            NAME="${{ inputs.wtyczka }}"; TAGV=""; KAT="${{ inputs.katalogi }}"
+          fi
+          VER=$(node -p "require('./extensions/$NAME/manifest.json').version")
+          if [ -n "$TAGV" ] && [ "$TAGV" != "$VER" ]; then echo "Tag $TAGV ≠ manifest $VER"; exit 1; fi
+          ID=$(echo "$NAME" | tr a-z A-Z)
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"; echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"; echo "katalogi=$KAT" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Budowanie i test plików wynikowych
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          node scripts/build.mjs --zip ${{ steps.w.outputs.name }}
+          node scripts/samples.mjs
+          npx --yes web-ext@8 lint -s dist/firefox/${{ steps.w.outputs.name }}
+
+      - name: Chrome Web Store
+        if: contains(steps.w.outputs.katalogi, 'chrome')
+        env:
+          EXTENSION_ID: ${{ secrets[format('CHROME_ID_{0}', steps.w.outputs.id)] }}
+          CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+        run: npx --yes chrome-webstore-upload-cli@3 --source dist/${{ steps.w.outputs.name }}-${{ steps.w.outputs.version }}-chrome.zip --auto-publish
+
+      - name: Microsoft Edge Add-ons
+        if: contains(steps.w.outputs.katalogi, 'edge')
+        env:
+          EDGE_PRODUCT_ID: ${{ secrets[format('EDGE_ID_{0}', steps.w.outputs.id)] }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+        run: node scripts/publikuj-edge.mjs dist/${{ steps.w.outputs.name }}-${{ steps.w.outputs.version }}-chrome.zip "Wersja ${{ steps.w.outputs.version }}"
+
+      - name: Firefox Add-ons
+        if: contains(steps.w.outputs.katalogi, 'firefox')
+        run: >
+          npx --yes web-ext@8 sign --channel=listed
+          --source-dir dist/firefox/${{ steps.w.outputs.name }}
+          --api-key "${{ secrets.AMO_JWT_ISSUER }}" --api-secret "${{ secrets.AMO_JWT_SECRET }}"
+          --approval-timeout 0
+
+      - name: Paczki jako wydanie na GitHubie
+        if: github.event_name == 'push'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,13 @@
+{
+  "name": "lawtern-browser-extensions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "samples": "node scripts/samples.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}

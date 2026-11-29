@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!-- avoid-ai-design-ignore: K7 (:focus-visible jest w shared/lawtern.css) -->
+<title>El Portalador</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="shared/lawtern.css">
+<link rel="stylesheet" href="raport.css">
+<link rel="stylesheet" href="shared/pue.css">
+<link rel="stylesheet" href="raport-pue.css">
+</head>
+<body>
+<div class="pue-topbar" aria-hidden="true">
+  <span>Jesteś zalogowany jako: <b>Sekretariat</b></span>
+  <span class="pue-topbar__btn">Wyloguj</span>
+  <span class="pue-topbar__right"><a href="mailto:support@lawtern.com?subject=El%20Portalador%20-%20propozycja%20zmian">Zgłoś propozycję zmian</a></span>
+</div>
+<main class="lw-page">
+
+  <header class="lw-head">
+    <img class="lw-head__mascot" src="icons/mascot-128.png" alt="">
+    <div class="lw-head__text">
+      <h1>El Portalador</h1>
+      <p class="lw-head__sub">Raport dnia i akta spraw z Portalu Informacyjnego Sądów Powszechnych</p>
+    </div>
+    <a class="lw-head__aside" href="instrukcja.html" target="_blank">Instrukcja</a>
+  </header>
+
+  <nav class="tabs" aria-label="Moduły">
+    <button id="tabRaport" class="tab on" aria-current="page">Raport dnia</button>
+    <button id="tabAkta" class="tab">Akta sprawy</button>
+  </nav>
+
+  <section id="viewRaport">
+  <section class="lw-card card">
+    <div class="status-row">
+      <span id="session" class="session">Sprawdzam sesję portalu…</span>
+      <a id="openPortal" class="link" href="https://portal.wroclaw.sa.gov.pl/" target="_blank" rel="noopener" hidden>Otwórz Portal Informacyjny</a>
+    </div>
+    <div class="range">
+      <div>
+        <label class="field-name" for="since">Od</label>
+        <input id="since" class="lw-input" type="datetime-local">
+        <div id="sinceHint" class="hint"></div>
+      </div>
+      <div>
+        <label class="field-name" for="until">Do</label>
+        <input id="until" class="lw-input" type="datetime-local">
+        <div class="hint">Domyślnie teraz.</div>
+      </div>
+    </div>
+    <div class="opts">
+      <label><input id="rOneCopy" type="checkbox" checked> <span><b>Jeden egzemplarz pisma wysłanego do kilku stron</b><br><span class="hint">pobierany jest Twój egzemplarz, a w mailu jest informacja, do kogo jeszcze sąd wysłał pismo</span></span></label>
+    </div>
+    <div class="run-row">
+      <button id="run" class="lw-btn btn" disabled>Przygotuj raport</button>
+      <span class="target-inline">Wszystkie apelacje. Folder w Pobranych: <b id="folder"></b></span>
+    </div>
+  </section>
+
+  <section id="progress" class="lw-card card" hidden>
+    <div class="label">Trwa przygotowanie raportu. Nie zamykaj tej karty.</div>
+    <ol id="steps" class="steps"></ol>
+  </section>
+
+  <section id="error" class="lw-card card error" hidden>
+    <div class="label error-label">Raport nie został przygotowany</div>
+    <div id="errorText"></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="metrics">
+      <div><div class="label">Sprawy</div><div id="mCases" class="metric"></div></div>
+      <div><div class="label">Pisma</div><div id="mDocs" class="metric"></div></div>
+      <div><div class="label">Doręczone przez portal</div><div id="mPortal" class="metric"></div></div>
+    </div>
+
+    <div class="lw-card card">
+      <h2 class="lw-card__title">Treść maila</h2>
+      <p class="hint howto">Wklej treść do nowej wiadomości (Ctrl+V) i dołącz pliki PDF z folderu.</p>
+      <div class="actions">
+        <button id="copy" class="lw-btn btn">Kopiuj treść maila</button>
+        <button id="showFolder" class="lw-btn lw-btn--secondary btn ghost">Pokaż folder</button>
+      </div>
+      <div id="mail" class="mail"></div>
+    </div>
+
+    <div class="lw-card card">
+      <h2 class="lw-card__title">Zapisane pliki</h2>
+      <ul id="files" class="files"></ul>
+    </div>
+  </section>
+  </section>
+
+  <section id="viewAkta" hidden>
+    <section class="lw-card card">
+      <div class="status-row"><span id="aktaSession" class="session">Sprawdzam sesję portalu…</span></div>
+      <div class="seg" role="radiogroup" aria-label="Sposób wyszukiwania">
+        <label class="seg-on"><input type="radio" name="aktaMode" value="sygnatura" checked> Po sygnaturze</label>
+        <label><input type="radio" name="aktaMode" value="nazwisko"> Po nazwisku lub nazwie strony</label>
+      </div>
+      <div id="modeSig">
+        <label class="field-name" for="aktaSig">Sygnatury</label>
+        <textarea id="aktaSig" class="lw-input" rows="3" placeholder="I C 123/26"></textarea>
+        <div class="hint">Jedna sygnatura w wierszu.</div>
+      </div>
+      <div id="modeName" hidden>
+        <label class="field-name" for="aktaName">Nazwisko lub nazwa strony</label>
+        <input id="aktaName" class="lw-input" type="text" placeholder="Kowalski">
+        <div class="hint">Wystarczy fragment, co najmniej 3 litery.</div>
+      </div>
+      <div class="opts">
+        <label><input id="optPdf" type="checkbox" checked> <span><b>Dokumenty jako PDF</b><br><span class="hint">pisma z nieodebranych doręczeń są pomijane</span></span></label>
+        <label><input id="optOneCopy" type="checkbox" checked> <span><b>Jeden egzemplarz pisma wysłanego do kilku stron</b><br><span class="hint">pobierany jest Twój egzemplarz; pozostałe można zaznaczyć ręcznie</span></span></label>
+        <label class="inline"><input id="optFrom" type="checkbox"> <span>Tylko dokumenty od</span> <input id="fromDate" class="lw-input" type="date" aria-label="Data początkowa"></label>
+      </div>
+      <div class="run-row">
+        <button id="aktaSearch" class="lw-btn btn" disabled>Wyszukaj sprawy</button>
+        <span class="target-inline">Wszystkie apelacje. Folder w Pobranych: <b id="aktaFolder"></b></span>
+      </div>
+    </section>
+
+    <section id="aktaError" class="lw-card card error" hidden>
+      <div class="label error-label">Nie udało się</div>
+      <div id="aktaErrorText"></div>
+    </section>
+
+    <section id="aktaResults" hidden>
+      <h2 id="aktaFound" class="h2"></h2>
+      <div id="aktaNotFound" class="hint"></div>
+      <div class="lw-card card flush"><table class="cases"><thead><tr>
+        <th><input id="aktaAll" type="checkbox" aria-label="Zaznacz wszystkie"></th><th>Sprawa</th><th>Strony</th><th>Przedmiot</th><th>Stan</th>
+      </tr></thead><tbody id="aktaRows"></tbody></table></div>
+      <div class="lw-card card callout">
+        <div id="aktaPicked"></div>
+        <button id="aktaLoad" class="lw-btn btn" disabled>Wczytaj akta zaznaczonych</button>
+      </div>
+    </section>
+
+    <section id="aktaProgress" class="lw-card card" hidden>
+      <div class="label">Trwa pobieranie. Nie zamykaj tej karty.</div>
+      <ol id="aktaSteps" class="steps"></ol>
+    </section>
+
+    <section id="aktaCase" hidden>
+      <div id="casePills" class="pills"></div>
+      <div id="caseHead" class="lw-card card"></div>
+      <div id="caseMetrics" class="metrics four"></div>
+      <div id="caseNext" class="lw-card card callout" hidden></div>
+      <div id="caseAdr" class="lw-card card"></div>
+      <div id="caseChips" class="chips"></div>
+      <div id="caseTimeline" class="lw-card card flush timeline"></div>
+      <div class="savebar">
+        <div id="saveInfo"></div>
+        <button id="toggleAll" class="lw-btn lw-btn--secondary btn ghost">Odznacz wszystko</button>
+        <button id="aktaSave" class="lw-btn btn">Zapisz do folderu</button>
+      </div>
+    </section>
+
+    <section id="aktaDone" hidden>
+      <h2 class="h2">Akta zapisane</h2>
+      <div class="lw-card card"><div class="label">Folder w Pobranych</div><div id="aktaTree" class="tree"></div></div>
+      <div class="actions"><button id="aktaShow" class="lw-btn btn">Pokaż folder</button><button id="aktaBack" class="lw-btn lw-btn--secondary btn ghost">Wróć do osi czasu</button><button id="aktaNew" class="lw-btn lw-btn--secondary btn ghost">Nowe wyszukiwanie</button></div>
+    </section>
+  </section>
+
+  <details id="settings" class="lw-card card settings">
+    <summary>Ustawienia plików</summary>
+    <div class="opts">
+      <label><input id="setAbbr" type="checkbox"> <span><b>Skracaj nazwy plików</b><br><span class="hint">np. <code>26.11.05-I_C_177_26_DPP_post_Kowalski.pdf</code> zamiast <code>26.11.05-I_C_177_26_przez_portal_postanowienie_Kowalski.pdf</code></span></span></label>
+    </div>
+    <fieldset class="formats">
+      <legend>Obok PDF i raportu HTML zapisz też</legend>
+      <label><input type="checkbox" name="fmt" value="md" checked> Markdown</label>
+      <label><input type="checkbox" name="fmt" value="json" checked> JSON</label>
+      <label><input type="checkbox" name="fmt" value="ics" checked> Kalendarz posiedzeń (.ics)</label>
+    </fieldset>
+  </details>
+
+  <footer class="lw-foot">
+    <div class="lw-foot__brand">
+      <img src="shared/brand/lawtern-mark-32.png" alt="">
+      <span><a href="https://lawtern.com" target="_blank" rel="noopener">Lawtern</a> · Kancelaria Radcy Prawnego Michał Paszkiewicz</span>
+    </div>
+    <div class="lw-foot__links">
+      <a href="mailto:support@lawtern.com?subject=El%20Portalador">support@lawtern.com</a>
+      <label class="lw-foot__mode"><input id="pueMode" type="checkbox"> Tryb PUE ZUS</label>
+    </div>
+  </footer>
+</main>
+<script src="shared/export.js"></script>
+<script type="module" src="raport.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "El Wieczystador"
+  },
+  "extDescription": {
+    "message": "Księga wieczysta z Przeglądarki EKW do PDF, XLSX, Markdown i JSON. Kilka ksiąg naraz i zmiany od poprzedniego pobrania."
+  },
+  "actionTitle": {
+    "message": "El Wieczystador"
+  },
+  "extShortName": {
+    "message": "Wieczystador"
+  }
+}

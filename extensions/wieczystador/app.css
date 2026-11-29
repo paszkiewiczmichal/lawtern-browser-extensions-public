@@ -1,0 +1,83 @@
+/* El Wieczystador: elementy własne. Wspólny wygląd w shared/lawtern.css, tryb PUE w app-pue.css. */
+
+.wiersz { display: flex; gap: var(--space-3); }
+.wiersz { align-items: flex-start; }
+.numer { flex: 1; min-width: 0; font-size: 18px; letter-spacing: .02em; text-transform: uppercase; resize: none;
+  padding: 9px var(--space-3); min-height: var(--control-h); line-height: 1.4; }
+.wskazowka { margin: var(--space-2) 0 var(--space-4); }
+.opcje { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+.opcja { display: flex; align-items: center; gap: var(--space-2); color: var(--text-body); font-size: 15px; cursor: pointer; }
+.formaty { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; border: 0; font-size: 15px; }
+.formaty legend { float: left; margin-right: var(--space-1); padding: 0; color: var(--text-strong); font-weight: 600; }
+.formaty label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.partia { margin-top: var(--space-4); color: var(--text-strong); font-weight: 600; }
+.komunikat { white-space: pre-line; }
+
+/* Komunikaty: klasy nadaje app.js ("komunikat blad" / "komunikat info"). */
+.komunikat { margin-top: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  border: 1px solid var(--line-hairline); background: var(--surface-sunken); color: var(--text-strong); }
+.komunikat.blad { background: #fbf0f0; border-color: rgba(163, 44, 44, .3); color: var(--signal-error); }
+
+/* Postęp pobierania: lista kroków, stan w klasie li (trwa / ok / blad). */
+.kroki { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-1) var(--space-4); }
+.kroki li { display: flex; align-items: center; gap: var(--space-2); padding: 6px 0; font-size: 14px; color: var(--text-faint); }
+.kroki .ikona { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--navy-300); flex: none; }
+.kroki li.trwa { color: var(--text-strong); }
+.kroki li.trwa .ikona { border-color: var(--signal-warn); background: var(--signal-warn); animation: puls 1.2s var(--ease-standard) infinite; }
+.kroki li.ok { color: var(--text-body); }
+.kroki li.ok .ikona { border-color: var(--signal-live); background: var(--signal-live); }
+.kroki li.blad { color: var(--signal-error); }
+.kroki li.blad .ikona { border-color: var(--signal-error); background: var(--signal-error); }
+@keyframes puls { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .kroki li.trwa .ikona { animation: none; } }
+
+.gotowe { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line-hairline); }
+.gotowe > span { display: block; color: var(--text-strong); font-weight: 600; overflow-wrap: anywhere; }
+.gotowe > span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--signal-live); margin-right: var(--space-2); vertical-align: middle; }
+.zapisane { margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; }
+.gotowe__akcje { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+
+.ostatnie { list-style: none; margin: 0; padding: 0; }
+.ostatnie li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+  padding: var(--space-2) 0; border-top: 1px solid var(--line-hairline); font-size: 15px; }
+.ostatnie li:first-child { border-top: 0; padding-top: 0; }
+.ostatnie span { color: var(--text-muted); font-size: 14px; white-space: nowrap; }
+.link { background: none; border: 0; padding: 0; color: var(--text-link); font-weight: 600; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--navy-300); text-underline-offset: 3px; }
+.link:hover { color: var(--text-strong); text-decoration-color: currentColor; }
+
+
+/* Zmiany od poprzedniego pobrania i wzmianki (app.js: pokazZmiany). */
+.zmiany { font-size: 15px; }
+.zmiany h3 { margin: var(--space-4) 0 var(--space-1); font: 600 15px/1.3 var(--font-ui); }
+.zmiany ul { margin: 0; padding-left: 20px; }
+.zmiany li { margin: 2px 0; overflow-wrap: anywhere; }
+.zmiany__uwaga { color: var(--signal-warn); font-weight: 600; }
+.zmiany ul + p { margin-top: var(--space-4); }
+
+/* Podgląd treści księgi (HTML z render.js). */
+.podglad { font-size: 14px; color: var(--text-body); }
+.kw-tytul { font: 600 22px/1.2 var(--font-display); color: var(--text-strong); margin: 0 0 var(--space-1); }
+.kw-sub { margin: 0 0 var(--space-4); color: var(--text-muted); font-size: 13px; }
+.kw-dzial { margin: var(--space-5) 0 var(--space-2); padding: 6px var(--space-3); border-radius: var(--radius-sm);
+  background: var(--navy-800); color: var(--white); font-weight: 600; }
+.kw-sekcja { margin: var(--space-4) 0 var(--space-2); padding: 4px var(--space-3); border-radius: var(--radius-sm);
+  background: var(--navy-100); color: var(--text-strong); font-weight: 600; }
+.kw-rubryka { margin: var(--space-3) 0 var(--space-1); font: 600 14px/1.3 var(--font-ui); color: var(--text-strong); }
+.kw-lp { margin: var(--space-2) 0 2px; font-weight: 600; color: var(--text-faint); font-size: 13px; }
+.kw-pod { margin: var(--space-2) 0 2px; font-style: italic; color: var(--text-muted); font-size: 13px; }
+.kw-tekst { margin: 3px 0; font-size: 13px; }
+.kw-kv { width: 100%; border-collapse: collapse; }
+.kw-kv td { padding: 5px var(--space-2); border-bottom: 1px solid var(--line-hairline); vertical-align: top; }
+.kw-kv td:first-child { width: 36%; color: var(--text-muted); font-size: 13px; }
+.kw-kv td:last-child { color: var(--text-strong); font-weight: 600; }
+.kw-kv tr.wykr td { color: var(--text-faint); font-weight: 400; }
+.kw-kv tr.wykr td:last-child { text-decoration: line-through; }
+.kw-kv .znacznik { display: inline-block; margin-left: 6px; text-decoration: none; font-style: italic; font-size: 12px; color: var(--signal-error); }
+.kw-brak { margin: var(--space-2) 0; color: var(--text-muted); font-style: italic; font-size: 13px; }
+
+@media (max-width: 560px) {
+  .wiersz { flex-direction: column; }
+}

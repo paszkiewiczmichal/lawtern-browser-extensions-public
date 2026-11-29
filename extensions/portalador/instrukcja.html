@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!-- avoid-ai-design-ignore: K7 (:focus-visible jest w shared/lawtern.css) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrukcja - El Portalador</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="shared/lawtern.css">
+<link rel="stylesheet" href="raport.css">
+</head>
+<body>
+<main class="lw-page lw-doc">
+  <header class="lw-head">
+    <img class="lw-head__mascot" src="icons/mascot-128.png" alt="">
+    <div class="lw-head__text">
+      <h1>Instrukcja</h1>
+      <p class="lw-head__sub">El Portalador</p>
+    </div>
+  </header>
+
+  <section class="lw-card">
+    <h2>Zanim zaczniesz</h2>
+    <p>Wtyczka korzysta z Twojej sesji Portalu Informacyjnego Sądów Powszechnych. Zaloguj się w portalu jak zwykle i zostaw jego kartę otwartą. Jedno logowanie wystarcza dla wszystkich apelacji.</p>
+    <p>Jeśli przeglądarka pyta o miejsce zapisu każdego pliku, wyłącz to w ustawieniach pobierania. Inaczej zapyta o każde pismo osobno.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Raport dnia</h2>
+    <ol>
+      <li>Kliknij ikonę El Portaladora na pasku przeglądarki.</li>
+      <li>Sprawdź zakres. Pole <b>Od</b> podpowiada koniec poprzedniego raportu, pole <b>Do</b> chwilę obecną.</li>
+      <li>Kliknij <b>Przygotuj raport</b> i nie zamykaj karty do końca.</li>
+      <li>Kliknij <b>Kopiuj treść maila</b>, wklej ją do nowej wiadomości i dołącz pliki PDF z folderu (<b>Pokaż folder</b>).</li>
+    </ol>
+    <p>Opcja <b>Jeden egzemplarz pisma wysłanego do kilku stron</b> pobiera tylko Twój egzemplarz, a w mailu dopisuje, do kogo jeszcze sąd wysłał pismo.</p>
+    <p>Przy piśmie doręczonym przez portal raport podaje datę i godzinę odbioru z portalu. Doręczeń czekających na odbiór wtyczka nie odbiera i nie pobiera z nich pism, tylko je wypisuje.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Akta sprawy</h2>
+    <ol>
+      <li>Otwórz zakładkę <b>Akta sprawy</b>.</li>
+      <li>Wpisz sygnatury (każdą w osobnym wierszu) albo nazwisko lub nazwę strony i kliknij <b>Wyszukaj sprawy</b>.</li>
+      <li>Zaznacz sprawy i kliknij <b>Wczytaj akta zaznaczonych</b>.</li>
+      <li>Przejrzyj oś czasu. Pole przy piśmie decyduje, czy zostanie pobrane; w ramce <b>Pisma dla</b> odznaczysz wszystkie pisma jednego adresata.</li>
+      <li>Kliknij <b>Zapisz do folderu</b>.</li>
+    </ol>
+    <p>Wyszukiwanie obejmuje sprawy, do których masz dostęp w portalu, we wszystkich apelacjach.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Co zapisuje wtyczka</h2>
+    <p>Raport dnia trafia do folderu z datą, np. <code>26.11.24-portal</code>:</p>
+    <ul>
+      <li>pisma w PDF, np. <code>26.11.24-I_C_123_26_przez_portal_postanowienie.pdf</code>;</li>
+      <li>raport do przejrzenia i wydruku, <code>26.11.24-raport_portal.html</code>;</li>
+      <li>ten sam raport w Markdown i JSON;</li>
+      <li>kalendarz <code>26.11.24-posiedzenia.ics</code> z zaplanowanymi posiedzeniami w sprawach z raportu.</li>
+    </ul>
+    <p>Akta sprawy trafiają do folderu <code>RR.MM.DD-akta</code>, z podfolderem dla każdej sprawy: oś czasu (HTML z filtrami), akta w Markdown i JSON, kalendarz posiedzeń i pisma w PDF.</p>
+    <p>W <b>Ustawieniach plików</b> na dole ekranu wyłączysz Markdown, JSON albo kalendarz i włączysz krótsze nazwy plików, np. <code>DPP</code> zamiast <code>przez_portal</code>, <code>post</code> zamiast <code>postanowienie</code>.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Prywatność</h2>
+    <p>Wtyczka łączy się wyłącznie z Portalem Informacyjnym, Twoją sesją, i zapisuje pliki na Twoim dysku. Treść pism czyta lokalnie, żeby wyciągnąć do raportu sentencję. Niczego nie wysyła do Lawtern ani nigdzie indziej.</p>
+  </section>
+
+  <section class="lw-card">
+    <h2>Gdy coś nie działa</h2>
+    <ul>
+      <li><b>Nie zalogowano w portalu</b> albo <b>Portal wylogował sesję</b>: zaloguj się w karcie portalu i powtórz.</li>
+      <li><b>Portal chwilowo nie odpowiada</b>: portal ma przerwę lub awarię. Spróbuj za kilka minut.</li>
+      <li>Przerwany raport można powtórzyć. Zakres zapamiętuje się dopiero po udanym raporcie.</li>
+      <li>Po pracy wtyczka odświeża kartę portalu, jeśli stoi ona na stronie głównej albo na ekranie logowania. Dzięki temu portal nie wylogowuje po kwadransie.</li>
+    </ul>
+    <p>Błędy i propozycje: <a href="mailto:support@lawtern.com?subject=El%20Portalador">support@lawtern.com</a>.</p>
+  </section>
+
+  <footer class="lw-foot">
+    <div class="lw-foot__brand">
+      <img src="shared/brand/lawtern-mark-32.png" alt="">
+      <span><a href="https://lawtern.com" target="_blank" rel="noopener">Lawtern</a> · Kancelaria Radcy Prawnego Michał Paszkiewicz</span>
+    </div>
+    <div class="lw-foot__links"><a href="mailto:support@lawtern.com?subject=El%20Portalador">support@lawtern.com</a></div>
+  </footer>
+</main>
+</body>
+</html>

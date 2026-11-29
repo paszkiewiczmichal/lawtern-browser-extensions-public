@@ -1,0 +1,36 @@
+/* El Portalador w trybie PUE ZUS: tylko elementy własne, reszta w shared/pue.css. */
+body.pue .label, body.pue .field-name, body.pue .hint, body.pue .target, body.pue .muted, body.pue .small,
+body.pue .link, body.pue .session, body.pue .opts, body.pue .howto, body.pue .steps li, body.pue .files li,
+body.pue table.cases, body.pue table.cases th, body.pue .timeline .m, body.pue .timeline .t, body.pue .timeline .x,
+body.pue .timeline .d, body.pue .timeline .f, body.pue .pills button, body.pue .chips button, body.pue .adr,
+body.pue .meta4, body.pue .tree div, body.pue .sig { font-size: 11px; }
+body.pue .label { font-weight: bold; color: #2f5d12; }
+body.pue .h2 { font-size: 13px; font-weight: bold; }
+body.pue .metric { font: bold 18px Tahoma, sans-serif; }
+body.pue .metrics { border-radius: 0; border-color: #b9c6ae; background: #b9c6ae; }
+body.pue .metrics > div { padding: 6px 8px; }
+body.pue .tabs { gap: 2px; border-bottom: 1px solid #b9c6ae; margin: 4px 0 8px; }
+body.pue .tab { font-size: 11px; padding: 4px 12px; border: 1px solid #b9c6ae; border-bottom: 0; margin-bottom: 0;
+  background: linear-gradient(#fff, #e3e6e8); color: #2f5d12; }
+body.pue .tab.on { background: linear-gradient(#f3f9ea, #d6eabf); font-weight: bold; }
+body.pue .seg { border-radius: 0; padding: 0; background: none; border: 1px solid #b9c6ae; }
+body.pue .seg label { font-size: 11px; padding: 3px 8px; border-radius: 0; }
+body.pue .seg label.seg-on { background: #f3f9ea; color: #2f5d12; box-shadow: none; }
+body.pue .seg input { position: static; opacity: 1; }
+body.pue .steps li { padding: 2px 0; }
+body.pue .steps li::before { border-radius: 0; }
+body.pue .mail { border-radius: 0; background: #fffff0; border: 1px solid #d8d2a8; }
+body.pue .mail, body.pue .mail * { font-size: 11px !important; }
+body.pue .card.error { background: #fff3f3; border-color: #d99; color: #a00; }
+body.pue .card.callout { background: #f3f9ea; border-color: #b9c6ae; }
+body.pue table.cases th { background: linear-gradient(#f3f9ea, #d6eabf); color: #2f5d12; padding: 4px 8px; }
+body.pue table.cases td, body.pue .timeline .it { padding: 4px 8px; }
+body.pue table.cases tr.picked td { background: #fffbe6; }
+body.pue .timeline .tag, body.pue .badge { font-size: 9px; border-radius: 0; }
+body.pue .pills button, body.pue .chips button { border-radius: 3px; padding: 2px 8px; }
+body.pue .chips button.on, body.pue .pills button.on { background: linear-gradient(#94c35a, #5f9a2c); border-color: #4f8424; }
+body.pue .savebar { border-radius: 0; box-shadow: none; background: #e9ecef; border-color: #b9c6ae; }
+body.pue .status-row, body.pue .run-row { margin: 4px 0; padding-top: 4px; gap: 6px 12px; }
+body.pue .target-inline, body.pue .formats, body.pue .settings summary, body.pue .case-title .muted { font-size: 11px; }
+body.pue .settings { padding-top: 6px; }
+body.pue .settings summary { color: #2f5d12; }

@@ -1,0 +1,21 @@
+/* El Wieczystador w trybie PUE ZUS: tylko elementy własne, reszta w shared/pue.css. */
+body.pue .wiersz { gap: 6px; }
+body.pue .wskazowka { margin: 4px 0 6px; }
+body.pue .opcja { font-size: 11px; }
+body.pue .komunikat { border-radius: 0; font-size: 11px; padding: 4px 6px; }
+body.pue .kroki li { font-size: 11px; padding: 1px 0; }
+body.pue .kroki .ikona { border-radius: 0; }
+body.pue .kroki li.ok .ikona { background: #5f9a2c; border-color: #4f8424; }
+body.pue .gotowe { border-top: 1px solid #b9c6ae; }
+body.pue .gotowe > span { font-size: 11px; }
+body.pue .ostatnie li, body.pue .ostatnie span, body.pue .link { font-size: 11px; }
+body.pue .link { color: #3b6e22; }
+body.pue .podglad, body.pue .kw-kv td, body.pue .kw-kv td:first-child, body.pue .kw-sub, body.pue .kw-brak,
+body.pue .kw-lp, body.pue .kw-pod, body.pue .kw-tekst, body.pue .kw-rubryka { font-size: 11px; }
+body.pue .kw-tytul { font-size: 13px; font-weight: bold; }
+body.pue .kw-dzial, body.pue .kw-sekcja { border-radius: 0; padding: 2px 6px; color: #fff; background: linear-gradient(#8fbe5c, #4f8a2b); }
+body.pue .kw-sekcja { background: linear-gradient(#f3f9ea, #d6eabf); color: #2f5d12; }
+body.pue .kw-rubryka, body.pue .kw-pod { color: #2d5a16; }
+body.pue .numer { font-size: 11px; padding: 2px 4px; min-height: 0; }
+body.pue .formaty, body.pue .partia, body.pue .zapisane, body.pue .zmiany, body.pue .zmiany h3 { font-size: 11px; }
+body.pue .formaty legend { color: #2f5d12; }

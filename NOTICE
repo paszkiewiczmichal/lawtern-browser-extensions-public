@@ -1,0 +1,15 @@
+Lawtern browser extensions
+Copyright 2026 Kancelaria Radcy Prawnego Michał Paszkiewicz
+
+This product is developed by Kancelaria Radcy Prawnego Michał Paszkiewicz
+and distributed under the Lawtern brand (https://lawtern.com).
+
+The names "Lawtern", "El Portalador", "El Wieczystador" and the related
+logos are not licensed under the Apache License, Version 2.0.
+
+Third-party components:
+- pdf.js (Apache License 2.0), extensions/portalador/lib/pdf_min.mjs
+- pdfmake (MIT), extensions/wieczystador/lib/pdfmake.min.js
+- Archivo, Newsreader (SIL Open Font License 1.1), shared/fonts. The files in shared/fonts/static
+  are static instances (Archivo 400 and 600, Newsreader 600) subset to Latin and Latin Extended-A
+  with fontTools from the upstream variable fonts.
